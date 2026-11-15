@@ -3,180 +3,415 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Apostolescu</title>
-<style>
-  :root {
-    --bg: #fafaf9;
-    --surface: #ffffff;
-    --border: #e5e3df;
-    --text: #1c1c1a;
-    --text-muted: #6b6a66;
-    --accent: #2f6f4f;
-    --accent-weak: #e8f0ea;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #151513;
-      --surface: #1d1d1b;
-      --border: #333230;
-      --text: #ededea;
-      --text-muted: #a3a19c;
-      --accent: #6fcf9b;
-      --accent-weak: #1f2e26;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-  }
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 20px 80px;
-  }
-  header h1 {
-    font-size: 1.9rem;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-  }
-  header p.tagline {
-    color: var(--text-muted);
-    margin: 0 0 20px;
-    font-size: 1.05rem;
-  }
-  .links {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-  .links a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.95rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 12px;
-  }
-  .links a:hover {
-    background: var(--accent-weak);
-  }
-  section h2 {
-    font-size: 1.15rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    margin: 0 0 20px;
-  }
-  .projects {
-    display: grid;
-    gap: 18px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-  }
-  .card h3 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-  }
-  .card p {
-    margin: 0 0 14px;
-    color: var(--text-muted);
-  }
-  .tags {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .tag {
-    font-size: 0.78rem;
-    color: var(--accent);
-    background: var(--accent-weak);
-    border-radius: 6px;
-    padding: 3px 8px;
-  }
-  .card .card-links a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.92rem;
-    margin-right: 16px;
-  }
-  .card .card-links a:hover {
-    text-decoration: underline;
-  }
-  footer {
-    margin-top: 56px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
-</style>
+<title>Alex Apostolescu — Embedded systems, sensors &amp; machine learning</title>
+<meta name="description" content="Alex Apostolescu builds sensor systems end to end: MicroPython firmware on a Raspberry Pi Pico W, a Bluetooth LE data link, and a PyTorch LSTM that classifies hockey shots in real time.">
+<meta name="author" content="Alex Apostolescu">
+<link rel="canonical" href="https://alexirlixer.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexirlixer.github.io/">
+<meta property="og:site_name" content="Alex Apostolescu">
+<meta property="og:title" content="Alex Apostolescu — Embedded systems, sensors &amp; machine learning">
+<meta property="og:description" content="A stick-mounted IMU, Pico W firmware, a BLE link and an LSTM that detects and classifies hockey shots in real time — plus a Sudoku engine built for CMU 15-112.">
+<meta property="og:image" content="https://alexirlixer.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alex Apostolescu — a real acceleration trace from the hockey shot sensor, with one peak per shot.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315171c'/%3E%3Cpath d='M4 22h6l3-14 4 18 3-10h8' fill='none' stroke='%23ff7a3d' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
   <div class="wrap">
-    <header>
-      <h1>Alex Apostolescu</h1>
-      <p class="tagline">Builder of sensor systems, ML pipelines, and the occasional game.</p>
-      <div class="links">
-        <a href="https://github.com/Alexirlixer">GitHub</a>
-      </div>
-    </header>
-
-    <section>
-      <h2>Projects</h2>
-      <div class="projects">
-
-        <div class="card">
-          <h3>Hockey Shot Sensor</h3>
-          <p>
-            A stick-mounted IMU sensor and ML pipeline that detects and classifies hockey shots
-            (wrist, snap, slap) in real time. A Raspberry Pi Pico W firmware reads a BNO055
-            gyroscope/accelerometer and streams measurements over Bluetooth LE; a desktop client
-            buffers the stream, runs peak detection, and classifies shots with a trained LSTM.
-          </p>
-          <div class="tags">
-            <span class="tag">MicroPython</span>
-            <span class="tag">Bluetooth LE</span>
-            <span class="tag">PyTorch / LSTM</span>
-            <span class="tag">Embedded</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/Alexirlixer/hockey-sensor-client">Client + ML →</a>
-            <a href="https://github.com/Alexirlixer/hockey-sensor">Firmware →</a>
-            <a href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/paper.pdf">Paper →</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Sudoku</h3>
-          <p>
-            A fully-featured Sudoku game built with CMU Graphics for the CMU 15-112 term project.
-            Includes keyboard- and mouse-only play, randomly generated and transformed boards,
-            a backtracking solver, and a hint system for obvious singles and tuples.
-          </p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">CMU Graphics</span>
-            <span class="tag">Backtracking</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/Alexirlixer/Sudoku-15-112-Term-Project-CMU-">Repo →</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <footer>
-      Built and maintained on <a href="https://github.com/Alexirlixer" style="color:inherit">GitHub</a>.
-    </footer>
+    <a class="mark" href="#top">alex apostolescu <span>/ portfolio</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#hockey">Hockey sensor</a>
+      <a href="#sudoku">Sudoku</a>
+      <a class="opt" href="https://github.com/Alexirlixer">GitHub</a>
+    </nav>
   </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Embedded systems · Sensors · Machine learning</p>
+      <h1 id="hero-title">Alex Apostolescu</h1>
+      <p class="lede">
+        I build sensing systems end to end — from MicroPython firmware on a microcontroller,
+        across a Bluetooth&nbsp;LE link, to the model that turns a raw motion signal into a decision.
+      </p>
+      <ul class="focus" aria-label="Areas of work">
+        <li>Firmware &amp; BLE</li>
+        <li>Signal processing</li>
+        <li>PyTorch / LSTM</li>
+        <li>Algorithms</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="#hockey">
+          See the flagship project
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/paper.pdf">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13 M6 8h5M6 10.5h5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          Read the paper
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Alexirlixer">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <figure class="signal" aria-labelledby="signal-cap">
+        <svg viewBox="0 0 1000 156" preserveAspectRatio="none" role="img" aria-label="Line chart of linear-acceleration magnitude over about 67 seconds: a low noisy baseline broken by thirteen sharp spikes above 40 metres per second squared where shots occur.">
+          <path class="area" d="M0.0,146.1 L3.8,146.6 L7.5,147.0 L11.3,147.4 L15.0,146.4 L18.8,143.5 L22.6,141.0 L26.3,128.9 L30.1,139.6 L33.8,141.0 L37.6,135.2 L41.4,137.3 L45.1,138.9 L48.9,141.6 L52.6,145.3 L56.4,145.3 L60.2,139.8 L63.9,144.7 L67.7,135.4 L71.4,143.1 L75.2,136.5 L78.9,143.9 L82.7,139.6 L86.5,126.0 L90.2,126.0 L94.0,144.7 L97.7,144.1 L101.5,143.9 L105.3,144.9 L109.0,143.7 L112.8,76.4 L116.5,16.0 L120.3,107.6 L124.1,132.2 L127.8,139.2 L131.6,142.8 L135.3,144.9 L139.1,145.7 L142.9,142.0 L146.6,134.4 L150.4,140.2 L154.1,136.7 L157.9,140.6 L161.7,130.3 L165.4,134.2 L169.2,121.9 L172.9,119.6 L176.7,130.3 L180.5,104.2 L184.2,116.1 L188.0,20.1 L191.7,44.0 L195.5,129.5 L199.2,141.2 L203.0,142.0 L206.8,141.8 L210.5,140.8 L214.3,143.1 L218.0,126.4 L221.8,123.9 L225.6,134.8 L229.3,128.2 L233.1,133.6 L236.8,126.8 L240.6,125.2 L244.4,132.1 L248.1,44.6 L251.9,26.5 L255.6,123.3 L259.4,139.4 L263.2,142.4 L266.9,143.7 L270.7,144.5 L274.4,144.5 L278.2,141.4 L282.0,143.5 L285.7,103.3 L289.5,128.2 L293.2,132.8 L297.0,131.7 L300.8,134.8 L304.5,125.4 L308.3,142.8 L312.0,69.4 L315.8,21.2 L319.5,89.1 L323.3,127.0 L327.1,136.9 L330.8,139.6 L334.6,146.2 L338.3,145.5 L342.1,136.9 L345.9,138.7 L349.6,138.1 L353.4,120.8 L357.1,128.6 L360.9,140.2 L364.7,120.8 L368.4,121.0 L372.2,96.1 L375.9,17.7 L379.7,90.2 L383.5,124.5 L387.2,140.4 L391.0,142.8 L394.7,141.2 L398.5,140.0 L402.3,140.6 L406.0,144.5 L409.8,105.6 L413.5,135.8 L417.3,138.7 L421.1,119.2 L424.8,131.5 L428.6,123.7 L432.3,70.4 L436.1,31.1 L439.8,115.3 L443.6,135.2 L447.4,143.3 L451.1,141.8 L454.9,141.8 L458.6,144.3 L462.4,144.5 L466.2,143.7 L469.9,135.4 L473.7,127.4 L477.4,136.3 L481.2,129.1 L485.0,135.8 L488.7,120.4 L492.5,125.1 L496.2,115.7 L500.0,112.6 L503.8,120.6 L507.5,133.8 L511.3,62.8 L515.0,16.4 L518.8,113.8 L522.6,137.1 L526.3,140.6 L530.1,137.9 L533.8,141.4 L537.6,89.7 L541.4,137.7 L545.1,125.2 L548.9,132.4 L552.6,136.1 L556.4,128.6 L560.2,135.6 L563.9,140.0 L567.7,125.8 L571.4,130.3 L575.2,129.3 L578.9,125.4 L582.7,117.3 L586.5,123.7 L590.2,106.8 L594.0,31.1 L597.7,77.4 L601.5,134.4 L605.3,143.3 L609.0,143.1 L612.8,139.8 L616.5,140.8 L620.3,141.4 L624.1,140.8 L627.8,91.6 L631.6,120.4 L635.3,138.5 L639.1,120.2 L642.9,114.0 L646.6,132.8 L650.4,116.7 L654.1,141.6 L657.9,90.6 L661.7,11.5 L665.4,95.3 L669.2,126.0 L672.9,141.8 L676.7,142.4 L680.5,143.1 L684.2,142.0 L688.0,122.1 L691.7,141.8 L695.5,139.1 L699.2,139.6 L703.0,123.9 L706.8,136.1 L710.5,136.1 L714.3,121.6 L718.0,115.9 L721.8,109.3 L725.6,122.7 L729.3,104.2 L733.1,16.6 L736.8,72.4 L740.6,129.7 L744.4,139.1 L748.1,138.1 L751.9,139.6 L755.6,142.2 L759.4,119.4 L763.2,127.4 L766.9,129.3 L770.7,125.8 L774.4,121.2 L778.2,126.0 L782.0,113.2 L785.7,124.9 L789.5,33.3 L793.2,31.5 L797.0,112.2 L800.8,129.5 L804.5,139.6 L808.3,143.1 L812.0,142.6 L815.8,115.3 L819.5,141.2 L823.3,139.6 L827.1,118.1 L830.8,119.0 L834.6,134.4 L838.3,120.0 L842.1,121.9 L845.9,53.7 L849.6,16.8 L853.4,114.9 L857.1,131.7 L860.9,141.0 L864.7,141.4 L868.4,138.5 L872.2,136.3 L875.9,139.6 L879.7,119.2 L883.5,119.2 L887.2,144.1 L891.0,141.8 L894.7,143.1 L898.5,135.0 L902.3,126.0 L906.0,143.1 L909.8,141.8 L913.5,139.8 L917.3,119.6 L921.1,129.1 L924.8,145.1 L928.6,145.3 L932.3,146.4 L936.1,147.0 L939.8,147.2 L943.6,146.6 L947.4,145.3 L951.1,146.6 L954.9,142.9 L958.6,100.4 L962.4,23.2 L966.2,109.7 L969.9,130.1 L973.7,142.4 L977.4,141.8 L981.2,143.7 L985.0,144.1 L988.7,145.3 L992.5,145.9 L996.2,145.7 L1000.0,142.8 L1000,148 L0,148 Z"/>
+          <line class="thresh" x1="0" y1="70.2" x2="1000" y2="70.2"/>
+          <line class="base" x1="0" y1="148" x2="1000" y2="148"/>
+          <path class="trace" d="M0.0,146.1 L3.8,146.6 L7.5,147.0 L11.3,147.4 L15.0,146.4 L18.8,143.5 L22.6,141.0 L26.3,128.9 L30.1,139.6 L33.8,141.0 L37.6,135.2 L41.4,137.3 L45.1,138.9 L48.9,141.6 L52.6,145.3 L56.4,145.3 L60.2,139.8 L63.9,144.7 L67.7,135.4 L71.4,143.1 L75.2,136.5 L78.9,143.9 L82.7,139.6 L86.5,126.0 L90.2,126.0 L94.0,144.7 L97.7,144.1 L101.5,143.9 L105.3,144.9 L109.0,143.7 L112.8,76.4 L116.5,16.0 L120.3,107.6 L124.1,132.2 L127.8,139.2 L131.6,142.8 L135.3,144.9 L139.1,145.7 L142.9,142.0 L146.6,134.4 L150.4,140.2 L154.1,136.7 L157.9,140.6 L161.7,130.3 L165.4,134.2 L169.2,121.9 L172.9,119.6 L176.7,130.3 L180.5,104.2 L184.2,116.1 L188.0,20.1 L191.7,44.0 L195.5,129.5 L199.2,141.2 L203.0,142.0 L206.8,141.8 L210.5,140.8 L214.3,143.1 L218.0,126.4 L221.8,123.9 L225.6,134.8 L229.3,128.2 L233.1,133.6 L236.8,126.8 L240.6,125.2 L244.4,132.1 L248.1,44.6 L251.9,26.5 L255.6,123.3 L259.4,139.4 L263.2,142.4 L266.9,143.7 L270.7,144.5 L274.4,144.5 L278.2,141.4 L282.0,143.5 L285.7,103.3 L289.5,128.2 L293.2,132.8 L297.0,131.7 L300.8,134.8 L304.5,125.4 L308.3,142.8 L312.0,69.4 L315.8,21.2 L319.5,89.1 L323.3,127.0 L327.1,136.9 L330.8,139.6 L334.6,146.2 L338.3,145.5 L342.1,136.9 L345.9,138.7 L349.6,138.1 L353.4,120.8 L357.1,128.6 L360.9,140.2 L364.7,120.8 L368.4,121.0 L372.2,96.1 L375.9,17.7 L379.7,90.2 L383.5,124.5 L387.2,140.4 L391.0,142.8 L394.7,141.2 L398.5,140.0 L402.3,140.6 L406.0,144.5 L409.8,105.6 L413.5,135.8 L417.3,138.7 L421.1,119.2 L424.8,131.5 L428.6,123.7 L432.3,70.4 L436.1,31.1 L439.8,115.3 L443.6,135.2 L447.4,143.3 L451.1,141.8 L454.9,141.8 L458.6,144.3 L462.4,144.5 L466.2,143.7 L469.9,135.4 L473.7,127.4 L477.4,136.3 L481.2,129.1 L485.0,135.8 L488.7,120.4 L492.5,125.1 L496.2,115.7 L500.0,112.6 L503.8,120.6 L507.5,133.8 L511.3,62.8 L515.0,16.4 L518.8,113.8 L522.6,137.1 L526.3,140.6 L530.1,137.9 L533.8,141.4 L537.6,89.7 L541.4,137.7 L545.1,125.2 L548.9,132.4 L552.6,136.1 L556.4,128.6 L560.2,135.6 L563.9,140.0 L567.7,125.8 L571.4,130.3 L575.2,129.3 L578.9,125.4 L582.7,117.3 L586.5,123.7 L590.2,106.8 L594.0,31.1 L597.7,77.4 L601.5,134.4 L605.3,143.3 L609.0,143.1 L612.8,139.8 L616.5,140.8 L620.3,141.4 L624.1,140.8 L627.8,91.6 L631.6,120.4 L635.3,138.5 L639.1,120.2 L642.9,114.0 L646.6,132.8 L650.4,116.7 L654.1,141.6 L657.9,90.6 L661.7,11.5 L665.4,95.3 L669.2,126.0 L672.9,141.8 L676.7,142.4 L680.5,143.1 L684.2,142.0 L688.0,122.1 L691.7,141.8 L695.5,139.1 L699.2,139.6 L703.0,123.9 L706.8,136.1 L710.5,136.1 L714.3,121.6 L718.0,115.9 L721.8,109.3 L725.6,122.7 L729.3,104.2 L733.1,16.6 L736.8,72.4 L740.6,129.7 L744.4,139.1 L748.1,138.1 L751.9,139.6 L755.6,142.2 L759.4,119.4 L763.2,127.4 L766.9,129.3 L770.7,125.8 L774.4,121.2 L778.2,126.0 L782.0,113.2 L785.7,124.9 L789.5,33.3 L793.2,31.5 L797.0,112.2 L800.8,129.5 L804.5,139.6 L808.3,143.1 L812.0,142.6 L815.8,115.3 L819.5,141.2 L823.3,139.6 L827.1,118.1 L830.8,119.0 L834.6,134.4 L838.3,120.0 L842.1,121.9 L845.9,53.7 L849.6,16.8 L853.4,114.9 L857.1,131.7 L860.9,141.0 L864.7,141.4 L868.4,138.5 L872.2,136.3 L875.9,139.6 L879.7,119.2 L883.5,119.2 L887.2,144.1 L891.0,141.8 L894.7,143.1 L898.5,135.0 L902.3,126.0 L906.0,143.1 L909.8,141.8 L913.5,139.8 L917.3,119.6 L921.1,129.1 L924.8,145.1 L928.6,145.3 L932.3,146.4 L936.1,147.0 L939.8,147.2 L943.6,146.6 L947.4,145.3 L951.1,146.6 L954.9,142.9 L958.6,100.4 L962.4,23.2 L966.2,109.7 L969.9,130.1 L973.7,142.4 L977.4,141.8 L981.2,143.7 L985.0,144.1 L988.7,145.3 L992.5,145.9 L996.2,145.7 L1000.0,142.8"/>
+        </svg>
+        <figcaption id="signal-cap">
+          <span>Real sensor data: |linear acceleration|, 250&nbsp;ms bucket maxima, one snap-shot session (~67&nbsp;s)</span>
+          <span>dashed line = 40&nbsp;m/s² · source: <a href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/data/data-test-snaponly.csv">data-test-snaponly.csv</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= HOCKEY CASE STUDY ================= -->
+  <section class="block" id="hockey" aria-labelledby="hockey-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">01</span>Flagship · Hardware + ML case study</p>
+        <h2 id="hockey-title">Hockey Shot Sensor</h2>
+        <p class="byline">Engineering Senior Research, Academy of Engineering and Technology · co-authored with Erik Kittelson</p>
+        <p class="lede">
+          A sensor that lives inside the cap of a hockey stick. It streams motion data over Bluetooth&nbsp;LE
+          to a laptop, which finds each shot in the signal, classifies it as a wrist, snap or slap shot
+          with an LSTM, and estimates its speed — in real time.
+        </p>
+      </div>
+
+      <div class="grid-2 wide-left problem">
+        <div>
+          <h4>The problem</h4>
+          <p>
+            Shot tracking in hockey usually relies on external speed radars placed in the goal or somewhere
+            in the rink. They are sensitive to movement around them, so other players corrupt the readings —
+            and even when they work, a single speed number tells a player nothing about <em>how</em> they shot.
+          </p>
+          <p>
+            The research question: can a low-cost IMU on the stick itself capture the motion of a shot
+            well enough to detect it, classify it, and eventually compare it against a skilled player's
+            baseline for technique feedback?
+          </p>
+        </div>
+        <div>
+          <h4>The approach</h4>
+          <p>
+            Put the sensor where the motion is. A 3D-printed TPU stick cap houses a Raspberry Pi Pico&nbsp;W,
+            an Adafruit BNO055 IMU and a lithium-ion battery. Firmware streams gyro and acceleration samples;
+            a desktop client buckets the stream, slides a 3-second window over it and runs a trained LSTM.
+          </p>
+          <p>The project set itself a success bar up front: a shot-detection model above 90% accuracy.</p>
+        </div>
+      </div>
+
+      <!-- System diagram -->
+      <figure class="diagram" aria-labelledby="dg-cap">
+        <!-- Wide layout -->
+        <svg class="dg dg-wide" viewBox="0 0 1040 300" role="img" aria-labelledby="dg-wide-title">
+          <title id="dg-wide-title">System diagram: BNO055 IMU on the stick feeds a Pico W over I2C; the Pico W notifies a laptop client over Bluetooth LE (GATT service 0xBEEF); the client ingests with bleak, buckets and windows the stream, runs the LSTM, and outputs shot type and speed. Recorded sessions train the LSTM offline.</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow radio" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <rect class="zone" x="8" y="20" width="322" height="272" rx="6"/>
+          <text class="zone-label" x="26" y="46">On the stick</text>
+          <rect class="zone" x="424" y="20" width="608" height="272" rx="6"/>
+          <text class="zone-label" x="442" y="46">Laptop client · Python</text>
+
+          <!-- stick nodes -->
+          <rect class="node" x="26" y="82" width="128" height="76" rx="4"/>
+          <text class="t1" x="40" y="110">BNO055 IMU</text>
+          <text class="t2" x="40" y="130">gyro + accel</text>
+          <text class="t2" x="40" y="146">9-DOF · I2C</text>
+
+          <rect class="node" x="178" y="82" width="136" height="76" rx="4"/>
+          <text class="t1" x="192" y="110">Pico W firmware</text>
+          <text class="t2" x="192" y="130">MicroPython</text>
+          <text class="t2" x="192" y="146">uasyncio tasks</text>
+          <line class="wire" x1="154" y1="120" x2="176" y2="120" marker-end="url(#ah)"/>
+
+          <rect class="node" x="26" y="196" width="288" height="62" rx="4"/>
+          <text class="t2" x="40" y="220">poll every 1 ms · drop |a| ≤ 0.20 m/s²</text>
+          <text class="t2" x="40" y="238">pack &lt;Qffffff → µs timestamp + 6 floats</text>
+          <line class="wire" x1="246" y1="158" x2="246" y2="194" marker-end="url(#ah)"/>
+
+          <!-- radio -->
+          <line class="wire radio" x1="314" y1="120" x2="438" y2="120" marker-end="url(#ahr)"/>
+          <text class="wl" x="376" y="104" text-anchor="middle">BLE notify</text>
+          <text class="wl" x="376" y="140" text-anchor="middle">GATT 0xBEEF</text>
+
+          <!-- client nodes -->
+          <rect class="node" x="440" y="82" width="130" height="76" rx="4"/>
+          <text class="t1" x="454" y="110">Ingest</text>
+          <text class="t2" x="454" y="130">bleak · live.py</text>
+          <text class="t2" x="454" y="146">unpack samples</text>
+
+          <rect class="node" x="594" y="82" width="136" height="76" rx="4"/>
+          <text class="t1" x="608" y="110">Bucket + window</text>
+          <text class="t2" x="608" y="130">max |a| / 250 ms</text>
+          <text class="t2" x="608" y="146">3 s window</text>
+          <line class="wire" x1="570" y1="120" x2="592" y2="120" marker-end="url(#ah)"/>
+
+          <rect class="node hot" x="754" y="82" width="120" height="76" rx="4"/>
+          <text class="t1" x="768" y="110">LSTM</text>
+          <text class="t2" x="768" y="130">36 → 64×2 → 4</text>
+          <text class="t2" x="768" y="146">PyTorch</text>
+          <line class="wire" x1="730" y1="120" x2="752" y2="120" marker-end="url(#ah)"/>
+
+          <rect class="node" x="898" y="82" width="120" height="76" rx="4"/>
+          <text class="t1" x="912" y="110">Shot event</text>
+          <text class="t2" x="912" y="130">wrist·snap·slap</text>
+          <text class="t2" x="912" y="146">+ speed (mph)</text>
+          <line class="wire" x1="874" y1="120" x2="896" y2="120" marker-end="url(#ah)"/>
+
+          <!-- training path -->
+          <rect class="node" x="440" y="196" width="150" height="62" rx="4"/>
+          <text class="t1" x="454" y="221">Recorded sessions</text>
+          <text class="t2" x="454" y="240">collect.py → CSV</text>
+
+          <rect class="node" x="612" y="196" width="180" height="62" rx="4"/>
+          <text class="t1" x="626" y="221">Offline training</text>
+          <text class="t2" x="626" y="240">dataset.py, train.ipynb</text>
+          <line class="wire" x1="590" y1="227" x2="610" y2="227" marker-end="url(#ah)"/>
+
+          <path class="wire" d="M792,227 H814 V160" marker-end="url(#ah)"/>
+          <text class="t2" x="822" y="196">shots.model</text>
+        </svg>
+
+        <!-- Narrow layout -->
+        <svg class="dg dg-tall" viewBox="0 0 340 700" role="img" aria-labelledby="dg-tall-title">
+          <title id="dg-tall-title">System diagram, stacked: BNO055 IMU to Pico W firmware on the stick; Bluetooth LE to the laptop client; ingest, bucket and window, LSTM, then shot type and speed. Offline training produces the LSTM weights.</title>
+          <defs>
+            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="ahr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow radio" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+          <rect class="zone" x="4" y="4" width="332" height="186" rx="6"/>
+          <text class="zone-label" x="20" y="28">On the stick</text>
+          <rect class="node" x="30" y="44" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="66">BNO055 IMU</text>
+          <text class="t2" x="44" y="84">gyro + linear accel · I2C</text>
+          <line class="wire" x1="155" y1="96" x2="155" y2="118" marker-end="url(#ah2)"/>
+          <rect class="node" x="30" y="120" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="142">Pico W firmware</text>
+          <text class="t2" x="44" y="160">MicroPython · 1 ms poll</text>
+
+          <line class="wire radio" x1="155" y1="172" x2="155" y2="246" marker-end="url(#ahr2)"/>
+          <text class="wl" x="168" y="206">BLE notify</text>
+          <text class="wl" x="168" y="222">GATT 0xBEEF</text>
+
+          <rect class="zone" x="4" y="234" width="332" height="460" rx="6"/>
+          <text class="zone-label" x="20" y="262" dy="-4">Laptop client</text>
+          <rect class="node" x="30" y="268" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="290">Ingest</text>
+          <text class="t2" x="44" y="308">bleak · live.py</text>
+          <line class="wire" x1="155" y1="320" x2="155" y2="342" marker-end="url(#ah2)"/>
+          <rect class="node" x="30" y="344" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="366">Bucket + window</text>
+          <text class="t2" x="44" y="384">max |a| / 250 ms · 3 s window</text>
+          <line class="wire" x1="155" y1="396" x2="155" y2="418" marker-end="url(#ah2)"/>
+          <rect class="node hot" x="30" y="420" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="442">LSTM classifier</text>
+          <text class="t2" x="44" y="460">36 → 64×2 → 4 · PyTorch</text>
+          <line class="wire" x1="155" y1="472" x2="155" y2="494" marker-end="url(#ah2)"/>
+          <rect class="node" x="30" y="496" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="518">Shot event</text>
+          <text class="t2" x="44" y="536">wrist · snap · slap + mph</text>
+
+          <rect class="node" x="30" y="604" width="250" height="52" rx="4"/>
+          <text class="t1" x="44" y="626">Offline training</text>
+          <text class="t2" x="44" y="644">data/*.csv → train.ipynb</text>
+          <path class="wire" d="M280,630 H312 V446 H282" marker-end="url(#ah2)"/>
+          <text class="t2" x="232" y="590" text-anchor="middle">shots.model</text>
+        </svg>
+
+        <figcaption id="dg-cap">
+          How a shot moves through the system. The firmware drops near-zero readings on the device, so only
+          meaningful motion crosses the radio. The client keeps the maximum-acceleration sample from every
+          250&nbsp;ms bucket, feeds the last 3&nbsp;seconds (12 buckets × 3 axes = 36 values) to the LSTM, and
+          reports a shot whenever the model's answer isn't “no shot”.
+        </figcaption>
+      </figure>
+
+      <!-- Key numbers -->
+      <div class="stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="value">99.3<small>%</small></span>
+          <span class="label">Held-out classification accuracy of the LSTM (no shot / wrist / snap / slap)</span>
+          <span class="src">train.ipynb · 3,360 test windows</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="value">90<small>%</small></span>
+          <span class="label">Success threshold set in the paper before data collection began</span>
+          <span class="src">paper.pdf · Introduction, Methods</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="value">1,527</span>
+          <span class="label">Labeled 3-second windows built from 10 recorded sessions</span>
+          <span class="src">dataset.py → dataset.csv</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="value">4<small>&nbsp;classes</small></span>
+          <span class="label">2-layer LSTM, 64 hidden units, 36 inputs — small enough to run live on a laptop</span>
+          <span class="src">detect.py · train.ipynb</span>
+        </div>
+      </div>
+      <p class="footnote">
+        Accuracy is from a random 80/20 split after scaling-based augmentation expanded the 1,527 windows elevenfold,
+        and most windows are “no shot”. It shows the model learns the signal; it is not yet an independent on-ice evaluation.
+      </p>
+
+      <!-- Layers -->
+      <div class="layers">
+        <div class="layer">
+          <h4>Hardware</h4>
+          <h3>A sensor in the stick cap</h3>
+          <ul>
+            <li>Custom stick cap 3D-printed in flexible TPU, with internal sections for each component and channels for the wiring.</li>
+            <li>Same dimensions as a standard cap, only longer — it slides into the shaft, so the stick's playing length doesn't change.</li>
+            <li>Raspberry Pi Pico&nbsp;W, Adafruit BNO055 9-DOF IMU and a lithium-ion battery, with battery voltage read through the Pico's ADC.</li>
+          </ul>
+        </div>
+        <div class="layer">
+          <h4>Firmware</h4>
+          <h3>MicroPython on the Pico&nbsp;W</h3>
+          <ul>
+            <li>Polls the BNO055 over I2C every millisecond and gates out samples whose linear acceleration is ≤ 0.20&nbsp;m/s².</li>
+            <li>Custom GATT service <code>0xBEEF</code>: each sample notified as a packed µs timestamp + 3-axis gyro + 3-axis acceleration; battery on <code>0xB00F</code>.</li>
+            <li>Sensor loop, BLE peripheral, battery monitor and status LED run as cooperative <code>uasyncio</code> tasks.</li>
+          </ul>
+          <a class="repo" href="https://github.com/Alexirlixer/hockey-sensor">Alexirlixer/hockey-sensor →</a>
+        </div>
+        <div class="layer">
+          <h4>Client &amp; ML</h4>
+          <h3>Detection and classification</h3>
+          <ul>
+            <li><code>bleak</code> scans for the sensor's service UUID, subscribes, and pushes every sample into a rolling buffer.</li>
+            <li>Peak detection on acceleration magnitude located shots first; the LSTM over a sliding window then replaced it for live detection.</li>
+            <li>Speed is estimated from peak acceleration over the bucket duration; low-pass filtering cleaned the recorded data for analysis.</li>
+          </ul>
+          <a class="repo" href="https://github.com/Alexirlixer/hockey-sensor-client">Alexirlixer/hockey-sensor-client →</a>
+        </div>
+      </div>
+
+      <!-- Figures from the paper -->
+      <div class="figures">
+        <figure>
+          <div class="frame">
+            <img src="assets/stick-cap-sketch.jpg" width="900" height="1055" loading="lazy"
+                 alt="Hand-drawn design sketch of the stick cap: a 3D-printed chassis inserted into the top of a hockey stick, holding a Raspberry Pi Pico, an Adafruit BNO055 sensor wired to it, and a lithium-ion battery below.">
+          </div>
+          <figcaption><b>FIG. 1</b>Prototype stick cap design from the paper — chassis framed to hold each component.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame">
+            <img src="assets/peak-detection.png" width="1600" height="752" loading="lazy"
+                 alt="Four stacked time-series plots from a snap-shot session: acceleration magnitude and gyroscope x, y and z. Dashed vertical lines mark detected peaks, which line up with sharp acceleration spikes and large gyroscope swings.">
+          </div>
+          <figcaption><b>FIG. 4</b>Peak detection on a recorded session: each acceleration spike lines up with a distinct swing signature in the gyroscope axes — the pattern the LSTM learns.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Findings -->
+      <div class="findings">
+        <h4>What the research showed</h4>
+        <ol>
+          <li>Data collection worked as planned: single-shot-type sessions (snap, wrist, slap) were recorded with the cap in a real stick — on a training surface rather than ice.</li>
+          <li>A low-pass filter removed sensor noise and made shot events stand out clearly from the surrounding signal.</li>
+          <li>Peak detection reliably marked when each shot happened across acceleration and all three gyroscope axes.</li>
+          <li>An LSTM over a sliding window achieved real-time detection and classification, making the separate peak-detection step unnecessary.</li>
+          <li>3D plots of the gyroscope coordinates show a repeatable motion pattern per shot — the basis for comparing a player against a baseline.</li>
+          <li>The same approach extends to other swing sports (golf, tennis, lacrosse) and to precise-motion work such as physical-therapy monitoring.</li>
+        </ol>
+      </div>
+
+      <div class="cta-row">
+        <div>
+          <h4>Built with</h4>
+          <ul class="stack" aria-label="Technologies">
+            <li>MicroPython</li><li>Raspberry Pi Pico W</li><li>BNO055 IMU</li><li>I2C</li><li>BLE GATT · aioble</li>
+            <li>bleak</li><li>NumPy</li><li>pandas</li><li>SciPy</li><li>PyTorch</li><li>Jupyter</li><li>TPU 3D printing</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/paper.pdf">Read the paper (PDF)</a>
+          <a class="btn btn-ghost" href="https://github.com/Alexirlixer/hockey-sensor-client">Client + ML repo</a>
+          <a class="btn btn-ghost" href="https://github.com/Alexirlixer/hockey-sensor">Firmware repo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUDOKU ================= -->
+  <section class="block" id="sudoku" aria-labelledby="sudoku-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">02</span>Algorithms · Desktop game</p>
+        <h2 id="sudoku-title">Sudoku, with a real solver</h2>
+        <p class="byline">Term project · CMU 15-112, Summer 2024 · Python + CMU Graphics</p>
+      </div>
+
+      <div class="grid-2">
+        <figure class="sudoku-media">
+          <img src="assets/sudoku-splash.jpg" width="567" height="572" loading="lazy"
+               alt="The game's splash artwork: a stylised, hand-drawn-looking Sudoku grid in beige and teal filled with scattered digits.">
+          <figcaption>Splash screen artwork from the game.</figcaption>
+        </figure>
+        <div>
+          <p class="lede">
+            A complete offline Sudoku app — splash, menu, help, play and game-over screens — where the
+            interesting part is under the board: a solver and hint engine that reason about candidates the way a strong player does.
+          </p>
+          <ul class="feature-list">
+            <li><span>Solver</span><span>Backtracking that always branches on the empty cell with the fewest candidates, and rejects a value early if it would leave a neighbouring cell with none.</span></li>
+            <li><span>Candidates</span><span>Updated incrementally — filling a cell only touches its row, column and box instead of recomputing the board. Auto and manual modes.</span></li>
+            <li><span>Hints</span><span>Finds obvious singles and obvious tuples, highlights them, and can apply them; singletons can be auto-played.</span></li>
+            <li><span>Boards</span><span>Loaded by difficulty and randomly transformed, or generated, so puzzles vary from game to game.</span></li>
+            <li><span>Input</span><span>Fully keyboard-only or mouse-only play, with an instant red indicator on invalid entries.</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/Alexirlixer/Sudoku-15-112-Term-Project-CMU-">View the repository</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© Alex Apostolescu</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Alexirlixer">GitHub</a>
+      <a href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/paper.pdf">Paper</a>
+      <a href="https://github.com/Alexirlixer/hockey-sensor-client">hockey-sensor-client</a>
+      <a href="https://github.com/Alexirlixer/hockey-sensor">hockey-sensor</a>
+      <a href="https://github.com/Alexirlixer/Sudoku-15-112-Term-Project-CMU-">sudoku</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
