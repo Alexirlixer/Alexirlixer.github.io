@@ -262,16 +262,6 @@
       <!-- Key numbers -->
       <div class="stats" role="list">
         <div class="stat" role="listitem">
-          <span class="value">99.3<small>%</small></span>
-          <span class="label">Held-out classification accuracy of the LSTM (no shot / wrist / snap / slap)</span>
-          <span class="src">train.ipynb · 3,360 test windows</span>
-        </div>
-        <div class="stat" role="listitem">
-          <span class="value">90<small>%</small></span>
-          <span class="label">Success threshold set in the paper before data collection began</span>
-          <span class="src">paper.pdf · Introduction, Methods</span>
-        </div>
-        <div class="stat" role="listitem">
           <span class="value">1,527</span>
           <span class="label">Labeled 3-second windows built from 10 recorded sessions</span>
           <span class="src">dataset.py → dataset.csv</span>
@@ -281,11 +271,17 @@
           <span class="label">2-layer LSTM, 64 hidden units, 36 inputs — small enough to run live on a laptop</span>
           <span class="src">detect.py · train.ipynb</span>
         </div>
+        <div class="stat" role="listitem">
+          <span class="value">32<small>&nbsp;bytes</small></span>
+          <span class="label">Per BLE notification: µs timestamp + 3-axis gyro + 3-axis linear acceleration, packed on the Pico&nbsp;W</span>
+          <span class="src">sensor.py · &lt;Qffffff</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="value">90<small>%</small></span>
+          <span class="label">Success threshold set in the paper before data collection began</span>
+          <span class="src">paper.pdf · Introduction, Methods</span>
+        </div>
       </div>
-      <p class="footnote">
-        Accuracy is from a random 80/20 split after scaling-based augmentation expanded the 1,527 windows elevenfold,
-        and most windows are “no shot”. It shows the model learns the signal; it is not yet an independent on-ice evaluation.
-      </p>
 
       <!-- Layers -->
       <div class="layers">
@@ -294,7 +290,7 @@
           <h3>A sensor in the stick cap</h3>
           <ul>
             <li>Custom stick cap 3D-printed in flexible TPU, with internal sections for each component and channels for the wiring.</li>
-            <li>Same dimensions as a standard cap, only longer — it slides into the shaft, so the stick's playing length doesn't change.</li>
+            <li>Matches a standard cap's fit, with extra length that slides into the shaft, so the stick's playing length stays the same.</li>
             <li>Raspberry Pi Pico&nbsp;W, Adafruit BNO055 9-DOF IMU and a lithium-ion battery, with battery voltage read through the Pico's ADC.</li>
           </ul>
         </div>
@@ -342,7 +338,7 @@
       <div class="findings">
         <h4>What the research showed</h4>
         <ol>
-          <li>Data collection worked as planned: single-shot-type sessions (snap, wrist, slap) were recorded with the cap in a real stick — on a training surface rather than ice.</li>
+          <li>Data collection worked as planned: single-shot-type sessions (snap, wrist, slap) were recorded with the cap in a real stick.</li>
           <li>A low-pass filter removed sensor noise and made shot events stand out clearly from the surrounding signal.</li>
           <li>Peak detection reliably marked when each shot happened across acceleration and all three gyroscope axes.</li>
           <li>An LSTM over a sliding window achieved real-time detection and classification, making the separate peak-detection step unnecessary.</li>

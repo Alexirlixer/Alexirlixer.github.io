@@ -198,7 +198,6 @@ section.block { padding: clamp(72px, 11vw, 136px) 0 0; }
 .stat .value small { font-size: .5em; letter-spacing: 0; color: var(--muted); margin-left: 2px; }
 .stat .label { font-size: .9rem; line-height: 1.45; color: var(--ink-2); display: block; }
 .stat .src { font-family: var(--mono); font-size: .72rem; color: var(--muted); display: block; margin-top: 8px; }
-.footnote { font-size: .875rem; color: var(--muted); max-width: 54rem; margin: 18px 0 0; }
 
 /* ---------- Diagram ---------- */
 .diagram {
