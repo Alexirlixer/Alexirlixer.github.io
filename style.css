@@ -89,7 +89,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 .mark {
   font-family: var(--mono); font-size: .875rem; font-weight: 500;
-  letter-spacing: .02em; text-decoration: none;
+  letter-spacing: .02em; text-decoration: none; white-space: nowrap;
 }
 .mark span { color: var(--muted); font-weight: 400; }
 .topnav { display: flex; gap: clamp(14px, 3vw, 28px); font-family: var(--mono); font-size: .8125rem; }
@@ -297,6 +297,19 @@ footer.site a { text-decoration: none; }
 footer.site a:hover { color: var(--accent); }
 
 @media (max-width: 520px) {
-  .topnav .opt, .mark span { display: none; }
+  .topnav .opt, .topnav .opt-word, .mark span { display: none; }
   .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- Education ---------- */
+.edu { border-top: 1px solid var(--ink); }
+.edu-item { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 28px 0 4px; border-bottom: 1px solid var(--rule); }
+.edu-item:last-child { border-bottom: 0; }
+.edu-item > h4 { margin: 0; padding-top: 6px; color: var(--accent); }
+.edu-item h3 { margin-bottom: 6px; }
+.edu-item .byline { margin-bottom: 20px; }
+.edu-item .feature-list { max-width: 46rem; }
+.edu-item .feature-list b { font-weight: 600; color: var(--ink); }
+@media (min-width: 880px) {
+  .edu-item { grid-template-columns: 11rem minmax(0, 1fr); gap: 32px; }
 }
