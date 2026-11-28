@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alex Apostolescu — Robotics, AI &amp; engineering</title>
-<meta name="description" content="Alex Apostolescu is a Computer Science student at the University of Virginia (AI concentration, applied math minor) interested in robotics, AI and engineering. Projects: a stick-mounted hockey shot sensor with Pico W firmware, a Bluetooth LE link and a PyTorch LSTM, and a Sudoku solver built for CMU 15-112.">
+<meta name="description" content="Alex Apostolescu is a Computer Science student at the University of Virginia (AI concentration, applied math minor) interested in robotics, AI and engineering. Work: knowledge-discovery research as a Summer 2026 research intern at Knomit, a stick-mounted hockey shot sensor with Pico W firmware, a Bluetooth LE link and a PyTorch LSTM, and a Sudoku solver built for CMU 15-112.">
 <meta name="author" content="Alex Apostolescu">
 <link rel="canonical" href="https://alexirlixer.github.io/">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://alexirlixer.github.io/">
 <meta property="og:site_name" content="Alex Apostolescu">
 <meta property="og:title" content="Alex Apostolescu — Robotics, AI &amp; engineering">
-<meta property="og:description" content="UVA Computer Science student (AI concentration). A stick-mounted IMU, Pico W firmware, a BLE link and an LSTM that detects and classifies hockey shots in real time — plus a Sudoku engine built for CMU 15-112.">
+<meta property="og:description" content="UVA Computer Science student (AI concentration). Knowledge-discovery research at Knomit, a stick-mounted IMU with an LSTM that detects and classifies hockey shots in real time, and a Sudoku engine built for CMU 15-112.">
 <meta property="og:image" content="https://alexirlixer.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="mark" href="#top">alex apostolescu <span>/ portfolio</span></a>
     <nav class="topnav" aria-label="Primary">
+      <a href="#knomit">Knomit</a>
       <a href="#hockey">Hockey<span class="opt-word"> sensor</span></a>
       <a href="#sudoku">Sudoku</a>
       <a href="#about">About</a>
@@ -52,18 +53,19 @@
       <h1 id="hero-title">Alex Apostolescu</h1>
       <p class="lede">
         I'm a Computer Science student at the University of Virginia with a concentration in AI and a
-        minor in Applied Mathematics. I enjoy working on projects involving robotics, AI, and engineering
-        — from firmware on a microcontroller to the model that turns raw sensor data into a decision.
+        minor in Applied Mathematics. I enjoy working on projects involving robotics, AI, and embedded
+        systems — especially ones where hardware and software come together.
       </p>
       <ul class="focus" aria-label="Areas of work">
+        <li>Knowledge graphs</li>
         <li>Firmware &amp; BLE</li>
         <li>Signal processing</li>
         <li>PyTorch / LSTM</li>
         <li>Algorithms</li>
       </ul>
       <div class="actions">
-        <a class="btn btn-primary" href="#hockey">
-          See the flagship project
+        <a class="btn btn-primary" href="#knomit">
+          Start with Knomit
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         </a>
         <a class="btn btn-ghost" href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/paper.pdf">
@@ -76,18 +78,102 @@
         </a>
       </div>
 
-      <figure class="signal" aria-labelledby="signal-cap">
-        <svg viewBox="0 0 1000 156" preserveAspectRatio="none" role="img" aria-label="Line chart of linear-acceleration magnitude over about 67 seconds: a low noisy baseline broken by thirteen sharp spikes above 40 metres per second squared where shots occur.">
-          <path class="area" d="M0.0,146.1 L3.8,146.6 L7.5,147.0 L11.3,147.4 L15.0,146.4 L18.8,143.5 L22.6,141.0 L26.3,128.9 L30.1,139.6 L33.8,141.0 L37.6,135.2 L41.4,137.3 L45.1,138.9 L48.9,141.6 L52.6,145.3 L56.4,145.3 L60.2,139.8 L63.9,144.7 L67.7,135.4 L71.4,143.1 L75.2,136.5 L78.9,143.9 L82.7,139.6 L86.5,126.0 L90.2,126.0 L94.0,144.7 L97.7,144.1 L101.5,143.9 L105.3,144.9 L109.0,143.7 L112.8,76.4 L116.5,16.0 L120.3,107.6 L124.1,132.2 L127.8,139.2 L131.6,142.8 L135.3,144.9 L139.1,145.7 L142.9,142.0 L146.6,134.4 L150.4,140.2 L154.1,136.7 L157.9,140.6 L161.7,130.3 L165.4,134.2 L169.2,121.9 L172.9,119.6 L176.7,130.3 L180.5,104.2 L184.2,116.1 L188.0,20.1 L191.7,44.0 L195.5,129.5 L199.2,141.2 L203.0,142.0 L206.8,141.8 L210.5,140.8 L214.3,143.1 L218.0,126.4 L221.8,123.9 L225.6,134.8 L229.3,128.2 L233.1,133.6 L236.8,126.8 L240.6,125.2 L244.4,132.1 L248.1,44.6 L251.9,26.5 L255.6,123.3 L259.4,139.4 L263.2,142.4 L266.9,143.7 L270.7,144.5 L274.4,144.5 L278.2,141.4 L282.0,143.5 L285.7,103.3 L289.5,128.2 L293.2,132.8 L297.0,131.7 L300.8,134.8 L304.5,125.4 L308.3,142.8 L312.0,69.4 L315.8,21.2 L319.5,89.1 L323.3,127.0 L327.1,136.9 L330.8,139.6 L334.6,146.2 L338.3,145.5 L342.1,136.9 L345.9,138.7 L349.6,138.1 L353.4,120.8 L357.1,128.6 L360.9,140.2 L364.7,120.8 L368.4,121.0 L372.2,96.1 L375.9,17.7 L379.7,90.2 L383.5,124.5 L387.2,140.4 L391.0,142.8 L394.7,141.2 L398.5,140.0 L402.3,140.6 L406.0,144.5 L409.8,105.6 L413.5,135.8 L417.3,138.7 L421.1,119.2 L424.8,131.5 L428.6,123.7 L432.3,70.4 L436.1,31.1 L439.8,115.3 L443.6,135.2 L447.4,143.3 L451.1,141.8 L454.9,141.8 L458.6,144.3 L462.4,144.5 L466.2,143.7 L469.9,135.4 L473.7,127.4 L477.4,136.3 L481.2,129.1 L485.0,135.8 L488.7,120.4 L492.5,125.1 L496.2,115.7 L500.0,112.6 L503.8,120.6 L507.5,133.8 L511.3,62.8 L515.0,16.4 L518.8,113.8 L522.6,137.1 L526.3,140.6 L530.1,137.9 L533.8,141.4 L537.6,89.7 L541.4,137.7 L545.1,125.2 L548.9,132.4 L552.6,136.1 L556.4,128.6 L560.2,135.6 L563.9,140.0 L567.7,125.8 L571.4,130.3 L575.2,129.3 L578.9,125.4 L582.7,117.3 L586.5,123.7 L590.2,106.8 L594.0,31.1 L597.7,77.4 L601.5,134.4 L605.3,143.3 L609.0,143.1 L612.8,139.8 L616.5,140.8 L620.3,141.4 L624.1,140.8 L627.8,91.6 L631.6,120.4 L635.3,138.5 L639.1,120.2 L642.9,114.0 L646.6,132.8 L650.4,116.7 L654.1,141.6 L657.9,90.6 L661.7,11.5 L665.4,95.3 L669.2,126.0 L672.9,141.8 L676.7,142.4 L680.5,143.1 L684.2,142.0 L688.0,122.1 L691.7,141.8 L695.5,139.1 L699.2,139.6 L703.0,123.9 L706.8,136.1 L710.5,136.1 L714.3,121.6 L718.0,115.9 L721.8,109.3 L725.6,122.7 L729.3,104.2 L733.1,16.6 L736.8,72.4 L740.6,129.7 L744.4,139.1 L748.1,138.1 L751.9,139.6 L755.6,142.2 L759.4,119.4 L763.2,127.4 L766.9,129.3 L770.7,125.8 L774.4,121.2 L778.2,126.0 L782.0,113.2 L785.7,124.9 L789.5,33.3 L793.2,31.5 L797.0,112.2 L800.8,129.5 L804.5,139.6 L808.3,143.1 L812.0,142.6 L815.8,115.3 L819.5,141.2 L823.3,139.6 L827.1,118.1 L830.8,119.0 L834.6,134.4 L838.3,120.0 L842.1,121.9 L845.9,53.7 L849.6,16.8 L853.4,114.9 L857.1,131.7 L860.9,141.0 L864.7,141.4 L868.4,138.5 L872.2,136.3 L875.9,139.6 L879.7,119.2 L883.5,119.2 L887.2,144.1 L891.0,141.8 L894.7,143.1 L898.5,135.0 L902.3,126.0 L906.0,143.1 L909.8,141.8 L913.5,139.8 L917.3,119.6 L921.1,129.1 L924.8,145.1 L928.6,145.3 L932.3,146.4 L936.1,147.0 L939.8,147.2 L943.6,146.6 L947.4,145.3 L951.1,146.6 L954.9,142.9 L958.6,100.4 L962.4,23.2 L966.2,109.7 L969.9,130.1 L973.7,142.4 L977.4,141.8 L981.2,143.7 L985.0,144.1 L988.7,145.3 L992.5,145.9 L996.2,145.7 L1000.0,142.8 L1000,148 L0,148 Z"/>
-          <line class="thresh" x1="0" y1="70.2" x2="1000" y2="70.2"/>
-          <line class="base" x1="0" y1="148" x2="1000" y2="148"/>
-          <path class="trace" d="M0.0,146.1 L3.8,146.6 L7.5,147.0 L11.3,147.4 L15.0,146.4 L18.8,143.5 L22.6,141.0 L26.3,128.9 L30.1,139.6 L33.8,141.0 L37.6,135.2 L41.4,137.3 L45.1,138.9 L48.9,141.6 L52.6,145.3 L56.4,145.3 L60.2,139.8 L63.9,144.7 L67.7,135.4 L71.4,143.1 L75.2,136.5 L78.9,143.9 L82.7,139.6 L86.5,126.0 L90.2,126.0 L94.0,144.7 L97.7,144.1 L101.5,143.9 L105.3,144.9 L109.0,143.7 L112.8,76.4 L116.5,16.0 L120.3,107.6 L124.1,132.2 L127.8,139.2 L131.6,142.8 L135.3,144.9 L139.1,145.7 L142.9,142.0 L146.6,134.4 L150.4,140.2 L154.1,136.7 L157.9,140.6 L161.7,130.3 L165.4,134.2 L169.2,121.9 L172.9,119.6 L176.7,130.3 L180.5,104.2 L184.2,116.1 L188.0,20.1 L191.7,44.0 L195.5,129.5 L199.2,141.2 L203.0,142.0 L206.8,141.8 L210.5,140.8 L214.3,143.1 L218.0,126.4 L221.8,123.9 L225.6,134.8 L229.3,128.2 L233.1,133.6 L236.8,126.8 L240.6,125.2 L244.4,132.1 L248.1,44.6 L251.9,26.5 L255.6,123.3 L259.4,139.4 L263.2,142.4 L266.9,143.7 L270.7,144.5 L274.4,144.5 L278.2,141.4 L282.0,143.5 L285.7,103.3 L289.5,128.2 L293.2,132.8 L297.0,131.7 L300.8,134.8 L304.5,125.4 L308.3,142.8 L312.0,69.4 L315.8,21.2 L319.5,89.1 L323.3,127.0 L327.1,136.9 L330.8,139.6 L334.6,146.2 L338.3,145.5 L342.1,136.9 L345.9,138.7 L349.6,138.1 L353.4,120.8 L357.1,128.6 L360.9,140.2 L364.7,120.8 L368.4,121.0 L372.2,96.1 L375.9,17.7 L379.7,90.2 L383.5,124.5 L387.2,140.4 L391.0,142.8 L394.7,141.2 L398.5,140.0 L402.3,140.6 L406.0,144.5 L409.8,105.6 L413.5,135.8 L417.3,138.7 L421.1,119.2 L424.8,131.5 L428.6,123.7 L432.3,70.4 L436.1,31.1 L439.8,115.3 L443.6,135.2 L447.4,143.3 L451.1,141.8 L454.9,141.8 L458.6,144.3 L462.4,144.5 L466.2,143.7 L469.9,135.4 L473.7,127.4 L477.4,136.3 L481.2,129.1 L485.0,135.8 L488.7,120.4 L492.5,125.1 L496.2,115.7 L500.0,112.6 L503.8,120.6 L507.5,133.8 L511.3,62.8 L515.0,16.4 L518.8,113.8 L522.6,137.1 L526.3,140.6 L530.1,137.9 L533.8,141.4 L537.6,89.7 L541.4,137.7 L545.1,125.2 L548.9,132.4 L552.6,136.1 L556.4,128.6 L560.2,135.6 L563.9,140.0 L567.7,125.8 L571.4,130.3 L575.2,129.3 L578.9,125.4 L582.7,117.3 L586.5,123.7 L590.2,106.8 L594.0,31.1 L597.7,77.4 L601.5,134.4 L605.3,143.3 L609.0,143.1 L612.8,139.8 L616.5,140.8 L620.3,141.4 L624.1,140.8 L627.8,91.6 L631.6,120.4 L635.3,138.5 L639.1,120.2 L642.9,114.0 L646.6,132.8 L650.4,116.7 L654.1,141.6 L657.9,90.6 L661.7,11.5 L665.4,95.3 L669.2,126.0 L672.9,141.8 L676.7,142.4 L680.5,143.1 L684.2,142.0 L688.0,122.1 L691.7,141.8 L695.5,139.1 L699.2,139.6 L703.0,123.9 L706.8,136.1 L710.5,136.1 L714.3,121.6 L718.0,115.9 L721.8,109.3 L725.6,122.7 L729.3,104.2 L733.1,16.6 L736.8,72.4 L740.6,129.7 L744.4,139.1 L748.1,138.1 L751.9,139.6 L755.6,142.2 L759.4,119.4 L763.2,127.4 L766.9,129.3 L770.7,125.8 L774.4,121.2 L778.2,126.0 L782.0,113.2 L785.7,124.9 L789.5,33.3 L793.2,31.5 L797.0,112.2 L800.8,129.5 L804.5,139.6 L808.3,143.1 L812.0,142.6 L815.8,115.3 L819.5,141.2 L823.3,139.6 L827.1,118.1 L830.8,119.0 L834.6,134.4 L838.3,120.0 L842.1,121.9 L845.9,53.7 L849.6,16.8 L853.4,114.9 L857.1,131.7 L860.9,141.0 L864.7,141.4 L868.4,138.5 L872.2,136.3 L875.9,139.6 L879.7,119.2 L883.5,119.2 L887.2,144.1 L891.0,141.8 L894.7,143.1 L898.5,135.0 L902.3,126.0 L906.0,143.1 L909.8,141.8 L913.5,139.8 L917.3,119.6 L921.1,129.1 L924.8,145.1 L928.6,145.3 L932.3,146.4 L936.1,147.0 L939.8,147.2 L943.6,146.6 L947.4,145.3 L951.1,146.6 L954.9,142.9 L958.6,100.4 L962.4,23.2 L966.2,109.7 L969.9,130.1 L973.7,142.4 L977.4,141.8 L981.2,143.7 L985.0,144.1 L988.7,145.3 L992.5,145.9 L996.2,145.7 L1000.0,142.8"/>
-        </svg>
-        <figcaption id="signal-cap">
-          <span>Real sensor data: |linear acceleration|, 250&nbsp;ms bucket maxima, one snap-shot session (~67&nbsp;s)</span>
-          <span>dashed line = 40&nbsp;m/s² · source: <a href="https://github.com/Alexirlixer/hockey-sensor-client/blob/main/data/data-test-snaponly.csv">data-test-snaponly.csv</a></span>
-        </figcaption>
-      </figure>
+      <ul class="strip" aria-label="Projects">
+        <li>
+          <a class="panel p-knomit" href="#knomit" aria-label="01 Knomit: Agents’ signed facts merging into shared consensus">
+            <span class="panel-label"><span class="num">01</span> · Knomit</span>
+            <svg viewBox="0 0 320 180" role="img" aria-labelledby="sp-k-t"><title id="sp-k-t">An illustrative Knomit history: three agent branches (agent/scout, agent/synth and agent/discovery) each write signed fact commits and merge, one after another, into the shared main branch, where they become consensus. A bridge fact from agent/discovery, linked to facts on the other two branches, is highlighted.</title><path class="ref" d="M104 100 C 112 82 124 68 141 63.5"/><path class="ref" d="M104 100 C 114 64 134 36 159 25.5"/><line class="main" x1="4" y1="150" x2="316" y2="150"/><circle class="m" cx="30" cy="150" r="2.6"/><circle class="m" cx="100" cy="150" r="2.6"/><g class="lane" style="--d:.1s"><text class="lbl" x="4" y="91">agent/discovery</text><path class="br" pathLength="1" d="M4 100 H120 C145 100 143 150 168 150"/><circle class="c" cx="40" cy="100" r="3"/><circle class="c hot" cx="104" cy="100" r="3.6"/><circle class="mr hot" cx="168" cy="150" r="4.6"/></g><g class="lane" style="--d:.45s"><text class="lbl" x="4" y="53">agent/synth</text><path class="br" pathLength="1" d="M4 62 H170 C200 62 196 150 226 150"/><circle class="c" cx="34" cy="62" r="3"/><circle class="c" cx="92" cy="62" r="3"/><circle class="c" cx="146" cy="62" r="3"/><circle class="mr" cx="226" cy="150" r="4.6"/></g><g class="lane" style="--d:.8s"><text class="lbl" x="4" y="15">agent/scout</text><path class="br" pathLength="1" d="M4 24 H236 C266 24 260 150 290 150"/><circle class="c" cx="44" cy="24" r="3"/><circle class="c" cx="104" cy="24" r="3"/><circle class="c" cx="164" cy="24" r="3"/><circle class="c" cx="212" cy="24" r="3"/><circle class="mr" cx="290" cy="150" r="4.6"/></g><text class="lbl acc tag" x="104" y="118" text-anchor="middle">bridge</text><image href="assets/knomit-mark.svg" x="2" y="161" width="12" height="12"/><text class="mlbl" x="18" y="171">main</text><text class="lbl" x="316" y="171" text-anchor="end">consensus</text></svg>
+            <span class="panel-cap">Agents’ signed facts merging into shared consensus</span>
+          </a>
+        </li>
+        <li>
+          <a class="panel p-hockey" href="#hockey" aria-label="02 Hockey Shot Sensor: Real stick-sensor acceleration, one spike per shot">
+            <span class="panel-label"><span class="num">02</span> · Hockey Shot Sensor</span>
+            <svg viewBox="0 0 320 180" role="img" aria-labelledby="sp-h-t"><title id="sp-h-t">Real acceleration data from the stick sensor over about 40 seconds: a low baseline with eight sharp spikes, one per shot, each crossing the 40 metres per second squared threshold.</title><path class="area" d="M0.0,160.1 L2.0,160.6 L4.0,161.0 L6.0,161.4 L8.0,160.4 L10.0,157.5 L12.1,155.0 L14.0,142.9 L16.1,153.6 L18.0,155.0 L20.1,149.2 L22.1,151.3 L24.1,152.9 L26.1,155.6 L28.1,159.3 L30.1,159.3 L32.1,153.8 L34.1,158.7 L36.1,149.4 L38.1,157.1 L40.1,150.5 L42.1,157.9 L44.1,153.6 L46.1,140.0 L48.1,140.0 L50.1,158.7 L52.1,158.1 L54.1,157.9 L56.2,158.9 L58.1,157.7 L60.2,90.4 L62.1,30.0 L64.2,121.6 L66.2,146.2 L68.2,153.2 L70.2,156.8 L72.2,158.9 L74.2,159.7 L76.2,156.0 L78.2,148.4 L80.2,154.2 L82.2,150.7 L84.2,154.6 L86.2,144.3 L88.2,148.2 L90.2,135.9 L92.2,133.6 L94.2,144.3 L96.3,118.2 L98.2,130.1 L100.3,34.1 L102.2,58.0 L104.3,143.5 L106.2,155.2 L108.3,156.0 L110.3,155.8 L112.3,154.8 L114.3,157.1 L116.3,140.4 L118.3,137.9 L120.3,148.8 L122.3,142.2 L124.3,147.6 L126.3,140.8 L128.3,139.2 L130.3,146.1 L132.3,58.6 L134.3,40.5 L136.3,137.3 L138.3,153.4 L140.4,156.4 L142.3,157.7 L144.4,158.5 L146.3,158.5 L148.4,155.4 L150.4,157.5 L152.4,117.3 L154.4,142.2 L156.4,146.8 L158.4,145.7 L160.4,148.8 L162.4,139.4 L164.4,156.8 L166.4,83.4 L168.4,35.2 L170.4,103.1 L172.4,141.0 L174.5,150.9 L176.4,153.6 L178.5,160.2 L180.4,159.5 L182.5,150.9 L184.5,152.7 L186.5,152.1 L188.5,134.8 L190.5,142.6 L192.5,154.2 L194.5,134.8 L196.5,135.0 L198.5,110.1 L200.5,31.7 L202.5,104.2 L204.5,138.5 L206.5,154.4 L208.5,156.8 L210.5,155.2 L212.5,154.0 L214.6,154.6 L216.5,158.5 L218.6,119.6 L220.5,149.8 L222.6,152.7 L224.6,133.2 L226.6,145.5 L228.6,137.7 L230.6,84.4 L232.6,45.1 L234.6,129.3 L236.6,149.2 L238.6,157.3 L240.6,155.8 L242.6,155.8 L244.6,158.3 L246.6,158.5 L248.6,157.7 L250.6,149.4 L252.6,141.4 L254.6,150.3 L256.6,143.1 L258.7,149.8 L260.6,134.4 L262.7,139.1 L264.6,129.7 L266.7,126.6 L268.7,134.6 L270.7,147.8 L272.7,76.8 L274.7,30.4 L276.7,127.8 L278.7,151.1 L280.7,154.6 L282.7,151.9 L284.7,155.4 L286.7,103.7 L288.7,151.7 L290.7,139.2 L292.7,146.4 L294.7,150.1 L296.7,142.6 L298.8,149.6 L300.7,154.0 L302.8,139.8 L304.7,144.3 L306.8,143.3 L308.7,139.4 L310.8,131.3 L312.8,137.7 L314.8,120.8 L316.8,45.1 L318.8,91.4 L318.8,162 L0,162 Z"/><line class="thresh" x1="0" y1="84.2" x2="320" y2="84.2"/><line class="base" x1="0" y1="162" x2="320" y2="162"/><path class="trace" d="M0.0,160.1 L2.0,160.6 L4.0,161.0 L6.0,161.4 L8.0,160.4 L10.0,157.5 L12.1,155.0 L14.0,142.9 L16.1,153.6 L18.0,155.0 L20.1,149.2 L22.1,151.3 L24.1,152.9 L26.1,155.6 L28.1,159.3 L30.1,159.3 L32.1,153.8 L34.1,158.7 L36.1,149.4 L38.1,157.1 L40.1,150.5 L42.1,157.9 L44.1,153.6 L46.1,140.0 L48.1,140.0 L50.1,158.7 L52.1,158.1 L54.1,157.9 L56.2,158.9 L58.1,157.7 L60.2,90.4 L62.1,30.0 L64.2,121.6 L66.2,146.2 L68.2,153.2 L70.2,156.8 L72.2,158.9 L74.2,159.7 L76.2,156.0 L78.2,148.4 L80.2,154.2 L82.2,150.7 L84.2,154.6 L86.2,144.3 L88.2,148.2 L90.2,135.9 L92.2,133.6 L94.2,144.3 L96.3,118.2 L98.2,130.1 L100.3,34.1 L102.2,58.0 L104.3,143.5 L106.2,155.2 L108.3,156.0 L110.3,155.8 L112.3,154.8 L114.3,157.1 L116.3,140.4 L118.3,137.9 L120.3,148.8 L122.3,142.2 L124.3,147.6 L126.3,140.8 L128.3,139.2 L130.3,146.1 L132.3,58.6 L134.3,40.5 L136.3,137.3 L138.3,153.4 L140.4,156.4 L142.3,157.7 L144.4,158.5 L146.3,158.5 L148.4,155.4 L150.4,157.5 L152.4,117.3 L154.4,142.2 L156.4,146.8 L158.4,145.7 L160.4,148.8 L162.4,139.4 L164.4,156.8 L166.4,83.4 L168.4,35.2 L170.4,103.1 L172.4,141.0 L174.5,150.9 L176.4,153.6 L178.5,160.2 L180.4,159.5 L182.5,150.9 L184.5,152.7 L186.5,152.1 L188.5,134.8 L190.5,142.6 L192.5,154.2 L194.5,134.8 L196.5,135.0 L198.5,110.1 L200.5,31.7 L202.5,104.2 L204.5,138.5 L206.5,154.4 L208.5,156.8 L210.5,155.2 L212.5,154.0 L214.6,154.6 L216.5,158.5 L218.6,119.6 L220.5,149.8 L222.6,152.7 L224.6,133.2 L226.6,145.5 L228.6,137.7 L230.6,84.4 L232.6,45.1 L234.6,129.3 L236.6,149.2 L238.6,157.3 L240.6,155.8 L242.6,155.8 L244.6,158.3 L246.6,158.5 L248.6,157.7 L250.6,149.4 L252.6,141.4 L254.6,150.3 L256.6,143.1 L258.7,149.8 L260.6,134.4 L262.7,139.1 L264.6,129.7 L266.7,126.6 L268.7,134.6 L270.7,147.8 L272.7,76.8 L274.7,30.4 L276.7,127.8 L278.7,151.1 L280.7,154.6 L282.7,151.9 L284.7,155.4 L286.7,103.7 L288.7,151.7 L290.7,139.2 L292.7,146.4 L294.7,150.1 L296.7,142.6 L298.8,149.6 L300.7,154.0 L302.8,139.8 L304.7,144.3 L306.8,143.3 L308.7,139.4 L310.8,131.3 L312.8,137.7 L314.8,120.8 L316.8,45.1 L318.8,91.4"/><text class="lbl" x="2" y="79.2">40 m/s²</text><text class="lbl" x="0" y="177">0 s</text><text class="lbl" x="320" y="177" text-anchor="end">40 s</text></svg>
+            <span class="panel-cap">Real stick-sensor acceleration, one spike per shot</span>
+          </a>
+        </li>
+        <li>
+          <a class="panel p-sudoku" href="#sudoku" aria-label="03 Sudoku: Solve → shuffle → carve to a target difficulty">
+            <span class="panel-label"><span class="num">03</span> · Sudoku</span>
+            <svg viewBox="0 0 320 180" role="img" aria-labelledby="sp-s-t"><title id="sp-s-t">The Sudoku generator in three steps: a fully solved grid, the same grid shuffled with Sudoku symmetries (two rows in a band swapped), and the carved puzzle with 30 clues left.</title><defs><marker id="sp-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="sp-ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ahn" d="M0,1 L9,5 L0,9"/></marker></defs><g class="meter"><text class="lbl" x="2" y="40">complexity</text><line class="track" x1="2" y1="56" x2="140" y2="56"/><rect class="band" x="70" y="51" width="34" height="10" rx="1"/><line class="tick" x1="2" y1="52" x2="2" y2="60"/><line class="tick" x1="140" y1="52" x2="140" y2="60"/><circle class="hit" cx="88" cy="56" r="3.2"/><text class="lbl acc" x="87" y="76" text-anchor="middle">target</text></g><g class="mini"><rect class="frame" x="4" y="102" width="62" height="62"/><line class="box" x1="24.67" y1="102" x2="24.67" y2="164"/><line class="box" x1="4" y1="122.67" x2="66" y2="122.67"/><line class="box" x1="45.33" y1="102" x2="45.33" y2="164"/><line class="box" x1="4" y1="143.33" x2="66" y2="143.33"/><g class="fill"><circle cx="7.44" cy="105.44" r="1.15"/><circle cx="14.33" cy="105.44" r="1.15"/><circle cx="21.22" cy="105.44" r="1.15"/><circle cx="28.11" cy="105.44" r="1.15"/><circle cx="35.00" cy="105.44" r="1.15"/><circle cx="41.89" cy="105.44" r="1.15"/><circle cx="48.78" cy="105.44" r="1.15"/><circle cx="55.67" cy="105.44" r="1.15"/><circle cx="62.56" cy="105.44" r="1.15"/><circle cx="7.44" cy="112.33" r="1.15"/><circle cx="14.33" cy="112.33" r="1.15"/><circle cx="21.22" cy="112.33" r="1.15"/><circle cx="28.11" cy="112.33" r="1.15"/><circle cx="35.00" cy="112.33" r="1.15"/><circle cx="41.89" cy="112.33" r="1.15"/><circle cx="48.78" cy="112.33" r="1.15"/><circle cx="55.67" cy="112.33" r="1.15"/><circle cx="62.56" cy="112.33" r="1.15"/><circle cx="7.44" cy="119.22" r="1.15"/><circle cx="14.33" cy="119.22" r="1.15"/><circle cx="21.22" cy="119.22" r="1.15"/><circle cx="28.11" cy="119.22" r="1.15"/><circle cx="35.00" cy="119.22" r="1.15"/><circle cx="41.89" cy="119.22" r="1.15"/><circle cx="48.78" cy="119.22" r="1.15"/><circle cx="55.67" cy="119.22" r="1.15"/><circle cx="62.56" cy="119.22" r="1.15"/><circle cx="7.44" cy="126.11" r="1.15"/><circle cx="14.33" cy="126.11" r="1.15"/><circle cx="21.22" cy="126.11" r="1.15"/><circle cx="28.11" cy="126.11" r="1.15"/><circle cx="35.00" cy="126.11" r="1.15"/><circle cx="41.89" cy="126.11" r="1.15"/><circle cx="48.78" cy="126.11" r="1.15"/><circle cx="55.67" cy="126.11" r="1.15"/><circle cx="62.56" cy="126.11" r="1.15"/><circle cx="7.44" cy="133.00" r="1.15"/><circle cx="14.33" cy="133.00" r="1.15"/><circle cx="21.22" cy="133.00" r="1.15"/><circle cx="28.11" cy="133.00" r="1.15"/><circle cx="35.00" cy="133.00" r="1.15"/><circle cx="41.89" cy="133.00" r="1.15"/><circle cx="48.78" cy="133.00" r="1.15"/><circle cx="55.67" cy="133.00" r="1.15"/><circle cx="62.56" cy="133.00" r="1.15"/><circle cx="7.44" cy="139.89" r="1.15"/><circle cx="14.33" cy="139.89" r="1.15"/><circle cx="21.22" cy="139.89" r="1.15"/><circle cx="28.11" cy="139.89" r="1.15"/><circle cx="35.00" cy="139.89" r="1.15"/><circle cx="41.89" cy="139.89" r="1.15"/><circle cx="48.78" cy="139.89" r="1.15"/><circle cx="55.67" cy="139.89" r="1.15"/><circle cx="62.56" cy="139.89" r="1.15"/><circle cx="7.44" cy="146.78" r="1.15"/><circle cx="14.33" cy="146.78" r="1.15"/><circle cx="21.22" cy="146.78" r="1.15"/><circle cx="28.11" cy="146.78" r="1.15"/><circle cx="35.00" cy="146.78" r="1.15"/><circle cx="41.89" cy="146.78" r="1.15"/><circle cx="48.78" cy="146.78" r="1.15"/><circle cx="55.67" cy="146.78" r="1.15"/><circle cx="62.56" cy="146.78" r="1.15"/><circle cx="7.44" cy="153.67" r="1.15"/><circle cx="14.33" cy="153.67" r="1.15"/><circle cx="21.22" cy="153.67" r="1.15"/><circle cx="28.11" cy="153.67" r="1.15"/><circle cx="35.00" cy="153.67" r="1.15"/><circle cx="41.89" cy="153.67" r="1.15"/><circle cx="48.78" cy="153.67" r="1.15"/><circle cx="55.67" cy="153.67" r="1.15"/><circle cx="62.56" cy="153.67" r="1.15"/><circle cx="7.44" cy="160.56" r="1.15"/><circle cx="14.33" cy="160.56" r="1.15"/><circle cx="21.22" cy="160.56" r="1.15"/><circle cx="28.11" cy="160.56" r="1.15"/><circle cx="35.00" cy="160.56" r="1.15"/><circle cx="41.89" cy="160.56" r="1.15"/><circle cx="48.78" cy="160.56" r="1.15"/><circle cx="55.67" cy="160.56" r="1.15"/><circle cx="62.56" cy="160.56" r="1.15"/></g></g><g class="mini"><rect class="swap" x="84" y="102" width="62" height="13.78"/><rect class="frame" x="84" y="102" width="62" height="62"/><line class="box" x1="104.67" y1="102" x2="104.67" y2="164"/><line class="box" x1="84" y1="122.67" x2="146" y2="122.67"/><line class="box" x1="125.33" y1="102" x2="125.33" y2="164"/><line class="box" x1="84" y1="143.33" x2="146" y2="143.33"/><g class="fill"><circle cx="87.44" cy="105.44" r="1.15"/><circle cx="94.33" cy="105.44" r="1.15"/><circle cx="101.22" cy="105.44" r="1.15"/><circle cx="108.11" cy="105.44" r="1.15"/><circle cx="115.00" cy="105.44" r="1.15"/><circle cx="121.89" cy="105.44" r="1.15"/><circle cx="128.78" cy="105.44" r="1.15"/><circle cx="135.67" cy="105.44" r="1.15"/><circle cx="142.56" cy="105.44" r="1.15"/><circle cx="87.44" cy="112.33" r="1.15"/><circle cx="94.33" cy="112.33" r="1.15"/><circle cx="101.22" cy="112.33" r="1.15"/><circle cx="108.11" cy="112.33" r="1.15"/><circle cx="115.00" cy="112.33" r="1.15"/><circle cx="121.89" cy="112.33" r="1.15"/><circle cx="128.78" cy="112.33" r="1.15"/><circle cx="135.67" cy="112.33" r="1.15"/><circle cx="142.56" cy="112.33" r="1.15"/><circle cx="87.44" cy="119.22" r="1.15"/><circle cx="94.33" cy="119.22" r="1.15"/><circle cx="101.22" cy="119.22" r="1.15"/><circle cx="108.11" cy="119.22" r="1.15"/><circle cx="115.00" cy="119.22" r="1.15"/><circle cx="121.89" cy="119.22" r="1.15"/><circle cx="128.78" cy="119.22" r="1.15"/><circle cx="135.67" cy="119.22" r="1.15"/><circle cx="142.56" cy="119.22" r="1.15"/><circle cx="87.44" cy="126.11" r="1.15"/><circle cx="94.33" cy="126.11" r="1.15"/><circle cx="101.22" cy="126.11" r="1.15"/><circle cx="108.11" cy="126.11" r="1.15"/><circle cx="115.00" cy="126.11" r="1.15"/><circle cx="121.89" cy="126.11" r="1.15"/><circle cx="128.78" cy="126.11" r="1.15"/><circle cx="135.67" cy="126.11" r="1.15"/><circle cx="142.56" cy="126.11" r="1.15"/><circle cx="87.44" cy="133.00" r="1.15"/><circle cx="94.33" cy="133.00" r="1.15"/><circle cx="101.22" cy="133.00" r="1.15"/><circle cx="108.11" cy="133.00" r="1.15"/><circle cx="115.00" cy="133.00" r="1.15"/><circle cx="121.89" cy="133.00" r="1.15"/><circle cx="128.78" cy="133.00" r="1.15"/><circle cx="135.67" cy="133.00" r="1.15"/><circle cx="142.56" cy="133.00" r="1.15"/><circle cx="87.44" cy="139.89" r="1.15"/><circle cx="94.33" cy="139.89" r="1.15"/><circle cx="101.22" cy="139.89" r="1.15"/><circle cx="108.11" cy="139.89" r="1.15"/><circle cx="115.00" cy="139.89" r="1.15"/><circle cx="121.89" cy="139.89" r="1.15"/><circle cx="128.78" cy="139.89" r="1.15"/><circle cx="135.67" cy="139.89" r="1.15"/><circle cx="142.56" cy="139.89" r="1.15"/><circle cx="87.44" cy="146.78" r="1.15"/><circle cx="94.33" cy="146.78" r="1.15"/><circle cx="101.22" cy="146.78" r="1.15"/><circle cx="108.11" cy="146.78" r="1.15"/><circle cx="115.00" cy="146.78" r="1.15"/><circle cx="121.89" cy="146.78" r="1.15"/><circle cx="128.78" cy="146.78" r="1.15"/><circle cx="135.67" cy="146.78" r="1.15"/><circle cx="142.56" cy="146.78" r="1.15"/><circle cx="87.44" cy="153.67" r="1.15"/><circle cx="94.33" cy="153.67" r="1.15"/><circle cx="101.22" cy="153.67" r="1.15"/><circle cx="108.11" cy="153.67" r="1.15"/><circle cx="115.00" cy="153.67" r="1.15"/><circle cx="121.89" cy="153.67" r="1.15"/><circle cx="128.78" cy="153.67" r="1.15"/><circle cx="135.67" cy="153.67" r="1.15"/><circle cx="142.56" cy="153.67" r="1.15"/><circle cx="87.44" cy="160.56" r="1.15"/><circle cx="94.33" cy="160.56" r="1.15"/><circle cx="101.22" cy="160.56" r="1.15"/><circle cx="108.11" cy="160.56" r="1.15"/><circle cx="115.00" cy="160.56" r="1.15"/><circle cx="121.89" cy="160.56" r="1.15"/><circle cx="128.78" cy="160.56" r="1.15"/><circle cx="135.67" cy="160.56" r="1.15"/><circle cx="142.56" cy="160.56" r="1.15"/></g><path class="swaparrow" d="M81.5,105.4 C72.5,104.4 72.5,113.3 81.5,112.3" marker-start="url(#sp-ah)" marker-end="url(#sp-ah)"/></g><line class="step" x1="68" y1="133" x2="80" y2="133" marker-end="url(#sp-ahn)"/><line class="step" x1="148" y1="133" x2="155" y2="133" marker-end="url(#sp-ahn)"/><rect class="cellbg" x="158" y="2" width="162" height="162"/><line class="cell" x1="176.0" y1="2" x2="176.0" y2="164"/><line class="cell" x1="158" y1="20.0" x2="320" y2="20.0"/><line class="cell" x1="194.0" y1="2" x2="194.0" y2="164"/><line class="cell" x1="158" y1="38.0" x2="320" y2="38.0"/><line class="box" x1="212.0" y1="2" x2="212.0" y2="164"/><line class="box" x1="158" y1="56.0" x2="320" y2="56.0"/><line class="cell" x1="230.0" y1="2" x2="230.0" y2="164"/><line class="cell" x1="158" y1="74.0" x2="320" y2="74.0"/><line class="cell" x1="248.0" y1="2" x2="248.0" y2="164"/><line class="cell" x1="158" y1="92.0" x2="320" y2="92.0"/><line class="box" x1="266.0" y1="2" x2="266.0" y2="164"/><line class="box" x1="158" y1="110.0" x2="320" y2="110.0"/><line class="cell" x1="284.0" y1="2" x2="284.0" y2="164"/><line class="cell" x1="158" y1="128.0" x2="320" y2="128.0"/><line class="cell" x1="302.0" y1="2" x2="302.0" y2="164"/><line class="cell" x1="158" y1="146.0" x2="320" y2="146.0"/><rect class="frame" x="158" y="2" width="162" height="162"/><rect class="carved" x="232.0" y="76.0" width="14.0" height="14.0"/><text class="carved-d" x="239.0" y="87.1">9</text><g class="ghost" aria-hidden="true"><text style="--d:0" x="167.0" y="15.1">4</text><text style="--d:37" x="185.0" y="15.1">5</text><text style="--d:23" x="203.0" y="15.1">8</text><text style="--d:9" x="221.0" y="15.1">3</text><text style="--d:46" x="239.0" y="15.1">1</text><text style="--d:32" x="257.0" y="15.1">6</text><text style="--d:18" x="275.0" y="15.1">9</text><text style="--d:4" x="311.0" y="15.1">2</text><text style="--d:41" x="167.0" y="33.1">2</text><text style="--d:27" x="185.0" y="33.1">3</text><text style="--d:13" x="221.0" y="33.1">9</text><text style="--d:50" x="239.0" y="33.1">7</text><text style="--d:36" x="293.0" y="33.1">6</text><text style="--d:22" x="167.0" y="51.1">7</text><text style="--d:8" x="185.0" y="51.1">6</text><text style="--d:45" x="257.0" y="51.1">2</text><text style="--d:31" x="293.0" y="51.1">1</text><text style="--d:17" x="167.0" y="69.1">1</text><text style="--d:3" x="185.0" y="69.1">9</text><text style="--d:40" x="203.0" y="69.1">3</text><text style="--d:26" x="221.0" y="69.1">8</text><text style="--d:12" x="257.0" y="69.1">5</text><text style="--d:49" x="293.0" y="69.1">2</text><text style="--d:35" x="185.0" y="87.1">2</text><text style="--d:21" x="203.0" y="87.1">7</text><text style="--d:7" x="275.0" y="87.1">8</text><text style="--d:44" x="293.0" y="87.1">3</text><text style="--d:30" x="185.0" y="105.1">8</text><text style="--d:16" x="221.0" y="105.1">7</text><text style="--d:2" x="257.0" y="105.1">3</text><text style="--d:39" x="275.0" y="105.1">1</text><text style="--d:25" x="293.0" y="105.1">9</text><text style="--d:11" x="311.0" y="105.1">6</text><text style="--d:48" x="185.0" y="123.1">7</text><text style="--d:34" x="221.0" y="123.1">6</text><text style="--d:20" x="293.0" y="123.1">4</text><text style="--d:6" x="311.0" y="123.1">1</text><text style="--d:43" x="185.0" y="141.1">1</text><text style="--d:29" x="239.0" y="141.1">4</text><text style="--d:15" x="257.0" y="141.1">7</text><text style="--d:1" x="293.0" y="141.1">8</text><text style="--d:38" x="311.0" y="141.1">9</text><text style="--d:24" x="167.0" y="159.1">9</text><text style="--d:10" x="203.0" y="159.1">6</text><text style="--d:47" x="221.0" y="159.1">2</text><text style="--d:33" x="239.0" y="159.1">8</text><text style="--d:19" x="257.0" y="159.1">1</text><text style="--d:5" x="275.0" y="159.1">7</text><text style="--d:42" x="293.0" y="159.1">5</text><text style="--d:28" x="311.0" y="159.1">3</text></g><g class="given"><text x="293.0" y="15.1">7</text><text x="203.0" y="33.1">1</text><text x="257.0" y="33.1">8</text><text x="275.0" y="33.1">5</text><text x="311.0" y="33.1">4</text><text x="203.0" y="51.1">9</text><text x="221.0" y="51.1">4</text><text x="239.0" y="51.1">5</text><text x="275.0" y="51.1">3</text><text x="311.0" y="51.1">8</text><text x="239.0" y="69.1">6</text><text x="275.0" y="69.1">4</text><text x="311.0" y="69.1">7</text><text x="167.0" y="87.1">6</text><text x="221.0" y="87.1">1</text><text x="257.0" y="87.1">4</text><text x="311.0" y="87.1">5</text><text x="167.0" y="105.1">5</text><text x="203.0" y="105.1">4</text><text x="239.0" y="105.1">2</text><text x="167.0" y="123.1">8</text><text x="203.0" y="123.1">5</text><text x="239.0" y="123.1">3</text><text x="257.0" y="123.1">9</text><text x="275.0" y="123.1">2</text><text x="167.0" y="141.1">3</text><text x="203.0" y="141.1">2</text><text x="221.0" y="141.1">5</text><text x="275.0" y="141.1">6</text><text x="185.0" y="159.1">4</text></g><text class="lbl" x="35" y="177" text-anchor="middle">solve</text><text class="lbl" x="115" y="177" text-anchor="middle">shuffle</text><text class="lbl" x="239" y="177" text-anchor="middle">carve</text></svg>
+            <span class="panel-cap">Solve → shuffle → carve to a target difficulty</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= KNOMIT ================= -->
+  <section class="block" id="knomit" aria-labelledby="knomit-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">01</span>Experience · Research internship</p>
+        <h2 id="knomit-title">Knomit</h2>
+        <p class="byline">Research intern, Summer 2026 · <a href="https://knomit.io">knomit.io</a> · Go, open source</p>
+        <p class="lede">
+          Knomit is an open-source, git-backed knowledge base for AI agents that stores atomic, typed,
+          provenanced facts instead of documents. Each fact is a markdown claim with a kind (what is, or what
+          to do), a confidence, an origin, an ontology path, domains, entities and references. Every fact is a signed
+          git commit, so the provenance of knowledge is secure and auditable: each fact traces back to who
+          wrote it and when, and the full history can be inspected at any point. Synthesis and discovery then derive new facts
+          and surface “keystone” facts that bridge clusters of knowledge.
+        </p>
+      </div>
+
+      <div class="research-area">
+        <h4>Research area</h4>
+        <p>
+          Knowledge discovery over fact graphs for AI agents: finding non-obvious connections — bridges —
+          between communities of facts, and evaluating that discovery at realistic scale. This research became
+          the basis of the <a href="https://knomit.io/blog/unattended-llm-judges/">motif</a> implementation Knomit
+          uses today — short, subject-free tags naming the general regularity a fact is an instance of.
+        </p>
+      </div>
+
+      <div class="layers">
+        <div class="layer">
+          <h4>Discovery</h4>
+          <h3>Keyword bridges</h3>
+          <ul>
+            <li>Added a YAKE keyword-phrase extraction layer, so phrases shared across Louvain communities become bridge candidates alongside the existing entity and domain axes.</li>
+            <li>A document-frequency range gate keeps thresholds meaningful from ~100 to ~100,000 facts: the lower bound tightens as the corpus grows, and the upper bound stops one generic phrase from flooding candidates.</li>
+            <li>Evaluated a per-kind cohesion floor and left it out by design — communities come from the same similarity graph, so it would penalize exactly the most novel bridges.</li>
+          </ul>
+        </div>
+        <div class="layer">
+          <h4>Scale</h4>
+          <h3>Real corpora, real limits</h3>
+          <ul>
+            <li>Ran discovery end to end on a real 2,238-fact corpus to exercise the full pipeline at size.</li>
+            <li>Traced a single OR-chained Cypher clause in the similarity-adjacency queries to SQLite's expression-depth limit at ~1,000 community members.</li>
+            <li>Batched those queries so adjacency lookups scale with the corpus.</li>
+          </ul>
+        </div>
+        <div class="layer">
+          <h4>Evaluation</h4>
+          <h3>Corpus generation &amp; calibration</h3>
+          <ul>
+            <li><code>corpusgen</code>: realistic test corpora via the real write and embedding path.</li>
+            <li>Web-grounded facts kept only with HTTP-verified citations.</li>
+            <li>Calibration matches production; hardened the Claude CLI LLM adapter.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <div>
+          <h4>Built with</h4>
+          <ul class="stack" aria-label="Technologies">
+            <li>Go</li><li>Knowledge graphs</li><li>Louvain community detection</li><li>YAKE keyword extraction</li>
+            <li>SQLite / Cypher</li><li>ONNX embeddings</li><li>MCP</li><li>LLM tooling</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://knomit.io">Visit knomit.io</a>
+          <a class="btn btn-ghost" href="https://github.com/knomit/knomit">knomit/knomit on GitHub</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -95,7 +181,7 @@
   <section class="block" id="hockey" aria-labelledby="hockey-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span>Flagship · Hardware + ML case study</p>
+        <p class="eyebrow"><span class="num">02</span>Hardware + ML case study</p>
         <h2 id="hockey-title">Hockey Shot Sensor</h2>
         <p class="byline">Engineering Senior Research, Academy of Engineering and Technology · co-authored with Erik Kittelson</p>
         <p class="lede">
@@ -368,9 +454,10 @@
   <section class="block" id="sudoku" aria-labelledby="sudoku-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">02</span>Algorithms · Desktop game</p>
+        <p class="eyebrow"><span class="num">03</span>Algorithms · Desktop game</p>
         <h2 id="sudoku-title">Sudoku, with a real solver</h2>
         <p class="byline">Term project, <a href="#about">CMU 15-112</a> (Fundamentals of Programming and Computer Science), Summer 2024 · Python + CMU Graphics</p>
+        <p class="recognition"><span>Recognition</span>Selected for the CMU 15-112 term project showcase as an example for future semesters, with the board generator specifically highlighted.</p>
       </div>
 
       <div class="grid-2">
@@ -388,7 +475,7 @@
             <li><span>Solver</span><span>Backtracking that always branches on the empty cell with the fewest candidates, and rejects a value early if it would leave a neighbouring cell with none.</span></li>
             <li><span>Candidates</span><span>Updated incrementally — filling a cell only touches its row, column and box instead of recomputing the board. Auto and manual modes.</span></li>
             <li><span>Hints</span><span>Finds obvious singles and obvious tuples, highlights them, and can apply them; singletons can be auto-played.</span></li>
-            <li><span>Boards</span><span>Loaded by difficulty and randomly transformed, or generated, so puzzles vary from game to game.</span></li>
+            <li><span>Generator</span><span>Solves a seed board, shuffles it with Sudoku symmetries (digit relabeling, row and column permutations within bands and stacks) so it stays valid, then removes clues by backtracking until its complexity score lands in the range calibrated from 200 hand-entered boards for that level.</span></li>
             <li><span>Input</span><span>Fully keyboard-only or mouse-only play, with an instant red indicator on invalid entries.</span></li>
           </ul>
           <a class="btn btn-ghost" href="https://github.com/Alexirlixer/Sudoku-15-112-Term-Project-CMU-">View the repository</a>
@@ -401,7 +488,7 @@
   <section class="block" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">03</span>About · Education</p>
+        <p class="eyebrow"><span class="num">04</span>About · Education</p>
         <h2 id="about-title">Education</h2>
       </div>
 
@@ -414,12 +501,19 @@
           </div>
         </div>
         <div class="edu-item">
+          <h4>Summer 2026</h4>
+          <div>
+            <h3>Knomit</h3>
+            <p class="byline">Research intern · <a href="#knomit">knowledge discovery over fact graphs</a></p>
+          </div>
+        </div>
+        <div class="edu-item">
           <h4>Summer 2024</h4>
           <div>
             <h3>Carnegie Mellon University</h3>
             <p class="byline">Summer session · two courses</p>
             <ul class="feature-list">
-              <li><span>15-112</span><span><b>Fundamentals of Programming and Computer Science.</b> A technical introduction to programming, with an emphasis on clear, robust, reasonably efficient code built through top-down design, testing and debugging. Term project: <a href="#sudoku">the Sudoku app above</a>.</span></li>
+              <li><span>15-112</span><span><b>Fundamentals of Programming and Computer Science.</b> A technical introduction to programming, with an emphasis on clear, robust, reasonably efficient code built through top-down design, testing and debugging. Term project: <a href="#sudoku">the Sudoku app above</a>, selected for the course's term project showcase.</span></li>
               <li><span>36-200</span><span><b>Reasoning with Data.</b> An introduction to making statistical decisions and reasoning with data — data exploration, probability, hypothesis testing and research methods.</span></li>
             </ul>
           </div>
@@ -446,6 +540,7 @@
       <a href="https://github.com/Alexirlixer/hockey-sensor-client">hockey-sensor-client</a>
       <a href="https://github.com/Alexirlixer/hockey-sensor">hockey-sensor</a>
       <a href="https://github.com/Alexirlixer/Sudoku-15-112-Term-Project-CMU-">sudoku</a>
+      <a href="https://knomit.io">knomit</a>
     </nav>
   </div>
 </footer>

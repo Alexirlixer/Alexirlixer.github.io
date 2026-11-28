@@ -147,21 +147,90 @@ code { background: var(--surface-2); padding: .08em .35em; border-radius: 3px; }
 }
 .hero .focus li::before { content: "/ "; color: var(--accent); }
 
-.signal {
+/* Project strip: one panel per section */
+.strip {
+  list-style: none; padding: 0;
   margin: clamp(56px, 8vw, 88px) 0 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 22px 0 16px;
+  display: grid; grid-template-columns: 1fr; gap: 16px;
 }
-.signal svg { width: 100%; height: clamp(90px, 13vw, 150px); }
-.signal .trace { fill: none; stroke: var(--accent-strong); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.signal .area { fill: var(--accent-wash); opacity: .7; }
-.signal .base { stroke: var(--rule-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.signal .thresh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
-.signal figcaption {
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px;
-  font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-top: 12px;
+@media (min-width: 880px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.strip li { min-width: 0; }
+.panel {
+  display: flex; flex-direction: column; gap: 14px; height: 100%;
+  padding: 16px 18px 18px; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  transition: border-color .15s;
 }
+.panel:hover { color: var(--ink); border-color: var(--rule-strong); }
+.panel:focus-visible { outline-offset: 2px; border-radius: 6px; }
+.panel-label {
+  font-family: var(--mono); font-size: .75rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--muted);
+}
+.panel-label .num { color: var(--accent); }
+.panel:hover .panel-label { color: var(--ink-2); }
+.panel svg { width: 100%; height: auto; overflow: visible; }
+.panel-cap { font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
+.panel:hover .panel-cap { color: var(--accent); }
+
+.panel .lbl { font-family: var(--mono); font-size: 9.5px; fill: var(--muted); }
+.panel .lbl.acc { fill: var(--accent); }
+
+/* 01 Knomit: agent branches merging into main (after the knomit.io hero) */
+.p-knomit { --kn: #2c8a57; }
+@media (prefers-color-scheme: dark) { .p-knomit { --kn: #77cc99; } }
+.p-knomit .main { stroke: var(--kn); stroke-width: 2.2; stroke-linecap: round; }
+.p-knomit .m { fill: var(--kn); }
+.p-knomit .mr { fill: var(--surface); stroke: var(--kn); stroke-width: 1.8; }
+.p-knomit .br { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, var(--surface)); stroke-width: 1.4; }
+.p-knomit .c { fill: var(--surface); stroke: var(--muted); stroke-width: 1.3; }
+.p-knomit .c.hot { fill: var(--accent-strong); stroke: var(--accent-strong); }
+.p-knomit .mr.hot { stroke: var(--accent-strong); }
+.p-knomit .ref { fill: none; stroke: var(--accent-strong); stroke-width: 1; stroke-dasharray: 2 3; opacity: .75; }
+.p-knomit .mlbl { font-family: var(--mono); font-size: 9.5px; font-weight: 500; fill: var(--kn); }
+
+/* 02 Hockey trace */
+.p-hockey .trace { fill: none; stroke: var(--accent-strong); stroke-width: 1.4; stroke-linejoin: round; }
+.p-hockey .area { fill: var(--accent-wash); opacity: .7; }
+.p-hockey .base { stroke: var(--rule-strong); stroke-width: 1; }
+.p-hockey .thresh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+
+/* 03 Sudoku generator */
+.p-sudoku .frame { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.p-sudoku .cellbg { fill: var(--surface); }
+.p-sudoku .cell { stroke: var(--grid); stroke-width: 1; }
+.p-sudoku .box { stroke: color-mix(in srgb, var(--muted) 60%, var(--surface)); stroke-width: 1; }
+.p-sudoku .mini .box { stroke-width: .8; }
+.p-sudoku .fill circle { fill: var(--muted); }
+.p-sudoku .swap { fill: var(--accent-wash); }
+.p-sudoku .swaparrow { fill: none; stroke: var(--accent-strong); stroke-width: 1.2; }
+.p-sudoku .ah { fill: var(--accent-strong); }
+.p-sudoku .step { stroke: var(--muted); stroke-width: 1.2; }
+.p-sudoku .ahn { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.p-sudoku .given text, .p-sudoku .ghost text, .p-sudoku .carved-d {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; text-anchor: middle;
+}
+.p-sudoku .given text { fill: var(--ink); }
+.p-sudoku .ghost text { fill: var(--muted); opacity: 0; }
+.p-sudoku .carved { fill: var(--accent-wash); stroke: var(--accent-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.p-sudoku .carved-d { fill: var(--accent); opacity: .55; }
+.p-sudoku .track { stroke: var(--rule-strong); stroke-width: 1; }
+.p-sudoku .tick { stroke: var(--rule-strong); stroke-width: 1; }
+.p-sudoku .band { fill: var(--accent-wash); stroke: var(--accent-strong); stroke-width: 1; }
+.p-sudoku .hit { fill: var(--accent-strong); }
+
+/* Motion: the static state is the finished picture; animation only replays how it got there */
+@media (prefers-reduced-motion: no-preference) {
+  .p-knomit .br { stroke-dasharray: 1 1; animation: sp-draw .9s var(--d) ease-out backwards; }
+  .p-knomit .lane .c { animation: sp-pop .35s calc(var(--d) + .35s) ease-out backwards; transform-box: fill-box; transform-origin: center; }
+  .p-knomit .lane .mr { animation: sp-pop .4s calc(var(--d) + .85s) ease-out backwards; transform-box: fill-box; transform-origin: center; }
+  .p-knomit .ref, .p-knomit .tag { animation: sp-fade .6s 1.9s ease-out backwards; }
+  .p-sudoku .ghost text { animation: sp-carve .5s ease-in backwards; animation-delay: calc(.6s + var(--d) * 40ms); }
+}
+@keyframes sp-pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes sp-fade { from { opacity: 0; } }
+@keyframes sp-draw { from { stroke-dashoffset: 1; } }
+@keyframes sp-carve { from { opacity: .9; } to { opacity: 0; } }
 
 /* ---------- Sections ---------- */
 section.block { padding: clamp(72px, 11vw, 136px) 0 0; }
@@ -275,6 +344,16 @@ section.block { padding: clamp(72px, 11vw, 136px) 0 0; }
 .cta-row p { margin: 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; max-width: 30rem; }
 
 /* ---------- Sudoku ---------- */
+.recognition {
+  margin: 0; max-width: 46rem; padding: 12px 16px;
+  border-left: 2px solid var(--accent-strong); background: var(--accent-wash);
+  font-size: .97rem; line-height: 1.5; color: var(--ink);
+}
+.recognition span {
+  display: block; margin-bottom: 4px;
+  font-family: var(--mono); font-size: .72rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--accent);
+}
 .sudoku-media { margin: 0; }
 .sudoku-media img { border-radius: 4px; border: 1px solid var(--rule); width: 100%; max-width: 440px; aspect-ratio: 1 / 1; object-fit: cover; }
 .sudoku-media figcaption { font-size: .875rem; color: var(--muted); margin-top: 12px; }
@@ -299,6 +378,11 @@ footer.site a:hover { color: var(--accent); }
   .topnav .opt, .topnav .opt-word, .mark span { display: none; }
   .btn { width: 100%; justify-content: center; }
 }
+@media (max-width: 420px) {
+  .topbar .wrap { gap: 12px; }
+  .mark { font-size: .8rem; }
+  .topnav { gap: 12px; font-size: .75rem; }
+}
 
 /* ---------- Education ---------- */
 .edu { border-top: 1px solid var(--ink); }
@@ -312,3 +396,16 @@ footer.site a:hover { color: var(--accent); }
 @media (min-width: 880px) {
   .edu-item { grid-template-columns: 11rem minmax(0, 1fr); gap: 32px; }
 }
+
+/* ---------- Knomit ---------- */
+.research-area {
+  display: grid; grid-template-columns: 1fr; gap: 8px;
+  border-top: 1px solid var(--ink); padding: 24px 0 0;
+}
+.research-area h4 { margin: 0; padding-top: 6px; color: var(--accent); }
+.research-area p { margin: 0; font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.35; max-width: 44rem; }
+@media (min-width: 880px) {
+  .research-area { grid-template-columns: 11rem minmax(0, 1fr); gap: 32px; }
+}
+.research-area a { color: var(--accent); text-decoration-color: currentColor; }
+#knomit .layers { margin-top: clamp(40px, 5vw, 56px); }
